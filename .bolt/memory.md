@@ -2,27 +2,30 @@
 
 ## Product intent & audience
 
-- Static web page/site; no backend or API server is currently needed.
-- A monorepo-style workspace existed that included an API server package; the user has deprioritized/removed it from the build pipeline (files retained for possible future use).
-- Build pipeline centers on Vite with esbuild.
+- Static website for **Windburst Aerospace** — a UK rocketry team. No backend/API server needed at runtime.
+- Multi-page: homepage (hero, mission/projects sections), plus **Projects**, **Sponsors**, and a Members area.
+- Build pipeline centers on Vite with esbuild; dev server runs on port 8080.
 
 ## Brand personality & voice
 
-- No brand/voice signals provided yet.
+- Aerospace/rocketry tone implied by structure: mission-driven, team-focused landing content; no explicit copy/voice guidance yet.
 
 ## Visual design & UX direction
 
-- No explicit design direction yet; no constraints or preferences inferred from this turn.
-- Bundle-size note: a ~14 MB image is included in the site, causing build warnings — image optimization/compression may be worth recommending for performance and UX.
+- Dark-themed landing page with multi-section layout (hero, mission/projects, links).
+- Typography: **Inter**, bold tight-tracked headings.
+- Heavy image asset (~14 MB) in the bundle; recommend compression for performance/first-load UX — user hasn't confirmed action yet.
 
 ## Decisions, constraints & rationale
 
-- Excluded the API server from the workspace package list so dependency installation skips it (its dependencies previously failed to resolve and broke installs). Files remain untouched for easy reinstatement later.
-- Approved esbuild's postinstall/build script since the Vite-based site build depends on its binary.
-- Verified end-to-end: installation succeeds and the static site builds successfully.
+- API server excluded from workspace packages so dependency installs skip it (its deps failed to resolve); files kept dormant for possible future use.
+- Monorepo shared-catalog dependency references were unreliable — site dependencies were pinned directly to fix resolution failures.
+- Approved esbuild's postinstall/build script; one package required its install step re-run manually to complete setup.
+- Verified: installs succeed, dev server serves on 8080, build and type checks pass end to end.
+- Note: no browser/screenshot capability — verification is via server responses and build output, not rendered pixels.
 
 ## Open questions & assumptions
 
-- Assumption: the API server can be permanently dropped; confirm whether it should be deleted or kept dormant (currently kept).
-- Assumption: static hosting/deployment target is fine with a large single-bundle; confirm if code-splitting or image optimization is desired given the 14 MB asset warning.
-- No styling framework, design system, or content details known yet.
+- Confirm whether the dormant API server should be deleted outright or kept as-is.
+- Confirm if the user wants the ~14 MB image compressed (offered; no answer yet), and whether code-splitting matters for the deployment target.
+- No styling framework/design system details known beyond Inter + dark theme; Members area auth/content model unknown.
