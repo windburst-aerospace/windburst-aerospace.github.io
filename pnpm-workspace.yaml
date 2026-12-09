@@ -36,6 +36,9 @@ minimumReleaseAgeExclude:
 
 packages:
   - artifacts/*
+  # Static site only for now — the API server is excluded until it's needed,
+  # its deps fail to resolve under the catalog/min-release-age rules.
+  - '!artifacts/api-server'
   - lib/*
   - lib/integrations/*
   - scripts
@@ -73,6 +76,7 @@ onlyBuiltDependencies:
   - esbuild
   - msw
   - unrs-resolver
+  - thread-stream
 
 overrides:
   # replit uses linux-x64 only, we can exclude all other platforms
