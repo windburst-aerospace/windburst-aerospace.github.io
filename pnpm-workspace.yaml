@@ -36,9 +36,10 @@ minimumReleaseAgeExclude:
 
 packages:
   - artifacts/*
-  # Static site only for now — the API server is excluded until it's needed,
-  # its deps fail to resolve under the catalog/min-release-age rules.
+  # Static site only for now — the API server and mockup sandbox are excluded
+  # until needed; their deps fail to resolve under the catalog/min-release-age rules.
   - '!artifacts/api-server'
+  - '!artifacts/mockup-sandbox'
   - lib/*
   - lib/integrations/*
   - scripts
